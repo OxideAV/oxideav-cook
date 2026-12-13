@@ -48,17 +48,17 @@
 //!   (= `sub_packet_size`), and the steady-state PCM budget per call.
 //!   Also exposes the warm-up vs steady-state asymmetry the validator
 //!   measured (validation/04 §5).
-//! - [`SubPacketLayout::slot_byte_range(slot_in_call)`] — the byte range
+//! - `SubPacketLayout::slot_byte_range(slot_in_call)` — the byte range
 //!   inside one `RADecode` call's input that holds sub-packet `slot`.
 //! - [`SubPacketLayout::call_byte_range(call_idx, slot_in_call)`] — the
 //!   byte range inside the **whole-stream** input (all `RADecode` calls
 //!   concatenated, in container order) that holds the `slot`-th sub-packet
 //!   of the `call_idx`-th call. Equivalent to
 //!   `call_idx × frame_bytes + slot × sub_packet_size .. + sub_packet_size`.
-//! - [`SubPacketLayout::iter_call(input)`] — iterator over the
+//! - `SubPacketLayout::iter_call(input)` — iterator over the
 //!   `sub_packets_per_call` slot slices for one call's input
 //!   (`input.len() == frame_bytes`).
-//! - [`SubPacketLayout::pcm_offset_for_call(call_idx)`] — the validator-
+//! - `SubPacketLayout::pcm_offset_for_call(call_idx)` — the validator-
 //!   pinned PCM byte offset at which call `call_idx`'s output starts
 //!   inside the concatenated stream PCM (first call emits
 //!   [`DecodeConfig::warmup_pcm_bytes`], every subsequent call emits

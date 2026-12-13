@@ -108,7 +108,7 @@ pub fn long_half_window() -> &'static [f32] {
 /// `W[0] = 0` exactly while `W[1023]` is small-but-non-zero), and the
 /// folded `1/√512` scale means overlap-adding two windowed blocks
 /// reproduces `1/512 ×` the source — use [`long_full_window_unit`]
-/// with this crate's unit-normalised [`crate::imlt`] convention.
+/// with this crate's unit-normalised `crate::imlt` convention.
 pub fn long_full_window() -> &'static [f32] {
     use std::sync::OnceLock;
     static FULL: OnceLock<Vec<f32>> = OnceLock::new();
@@ -126,7 +126,7 @@ pub fn long_full_window() -> &'static [f32] {
 ///
 /// This is [`long_full_window`] `× √512`: the rescale removes the
 /// vendor's folded `1/√(N/2)` MDCT normalisation (this crate's
-/// [`crate::imlt`] carries its normalisation inside the transform
+/// `crate::imlt` carries its normalisation inside the transform
 /// instead — see the `imlt` module's convention note). The shape is
 /// bit-derived from the recovered values; only the documented scalar
 /// differs.

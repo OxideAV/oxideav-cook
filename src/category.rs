@@ -217,7 +217,7 @@ pub fn category_parameters(index: CategoryIndex) -> CategoryParameters {
 /// family. The per-category step at category `cat` is exactly the ladder
 /// element at exponent `k = cat - 3`
 /// ([`CategoryIndex::gain_step_exponent`]). This accessor reads that
-/// element from [`crate::scale::sqrt2_scale_ladder`]; it equals the
+/// element from `crate::scale::sqrt2_scale_ladder`; it equals the
 /// per-category-table value [`CategoryParameters::gain_step`]
 /// **bit-for-bit** (the two `.rdata` tables store the identical f32 at
 /// the overlapping exponents — the gain-step table is a 7-element slice

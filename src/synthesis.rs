@@ -49,7 +49,7 @@
 //! ## Wall-respect note
 //!
 //! The stage order is `spec/05` §5's own; the transform is the
-//! definition-level inverse MDCT ([`crate::imlt`]); the windows come
+//! definition-level inverse MDCT (`crate::imlt`); the windows come
 //! from the vendored table or from the caller. Nothing numeric is
 //! invented.
 

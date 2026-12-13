@@ -3,7 +3,7 @@
 //! Source-of-truth: `docs/audio/cook/tables/reciprocal-1-over-n.{csv,meta}`
 //! (RVA `0xa7a8`, 11 × f32 LE; purpose: *"reciprocal table 1/n for
 //! n = 1..9, then 1/20 and 0 (averaging / normalisation divisors)"*;
-//! validation: *"elements 0..8 equal 1/(n+1) for n in [0,8]; element 9 =
+//! validation: *"elements 0..8 equal 1/(n+1) for n in `[0,8]`; element 9 =
 //! 1/20 = 0.05; element 10 = 0.0"*), the spec/01 §6 row at `0xa7a8`
 //! (*"`1, 1/2 … 1/9, 1/20, 0`"*; *"the bytes after are separate scalar
 //! FP constants"*), and audit point #15 in
@@ -148,7 +148,7 @@ impl ReciprocalDenominator {
 /// table (`cook.dll!0xa7a8`, `tables/reciprocal-1-over-n.csv`).
 ///
 /// The stored values are the f32-rounded reciprocals (`.meta`
-/// validation: *"elements 0..8 equal 1/(n+1) for n in [0,8]"*). The
+/// validation: *"elements 0..8 equal 1/(n+1) for n in `[0,8]`"*). The
 /// underlying CSV load is `OnceLock`-cached (one parse per process).
 pub fn reciprocal_for_denominator(n: ReciprocalDenominator) -> f32 {
     reciprocal_1_over_n()[n.table_index()]
