@@ -6,6 +6,13 @@ versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.0.4](https://github.com/OxideAV/oxideav-cook/compare/v0.0.3...v0.0.4) - 2026-12-13
+
+### Other
+
+- Repair rustdoc links and mark literal notation as code
+- API hygiene: non_exhaustive public records + constructors
+
 ### Added
 
 - `CookCookie::new` and `FlavorRecord::new` constructors plus `with_<field>` setters for building those records outside the crate.
